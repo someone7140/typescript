@@ -1,0 +1,8 @@
+FRONTEND_DOMAIN=http://localhost:3000
+GOOGLE_CLIENT_ID=client_id
+GOOGLE_CLIENT_SECRET=secret
+JWT_SECRET=secret
+JWT_SECRET_EXTERNAL=secret
+USE_HYPERDRIVE=false
+HYPERDRIVE_ID=dummy
+DATABASE_URL=postgres://user:postgres@localhost:5432/novel-managenment-db-local

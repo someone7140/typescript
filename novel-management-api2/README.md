@@ -1,0 +1,1 @@
+- 「cf workers types」で、envの型を生成する。
