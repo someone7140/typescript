@@ -1,3 +1,11 @@
+CREATE TABLE "novels" (
+	"id" varchar(100) PRIMARY KEY NOT NULL,
+	"user_account_id" varchar(100) NOT NULL,
+	"title" varchar(255) NOT NULL,
+	"text" text,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE "user_accounts" (
 	"id" varchar(100) PRIMARY KEY NOT NULL,
 	"name" varchar(100) NOT NULL,

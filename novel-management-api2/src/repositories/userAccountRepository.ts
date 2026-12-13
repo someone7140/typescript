@@ -18,7 +18,7 @@ export const getUserAccountByGoogleId = async (
   });
 };
 
-export const createUserAccount = async (db: Database, user: UserAccount) => {
+export const insertUserAccount = async (db: Database, user: UserAccount) => {
   await db.insert(userAccounts).values(user);
 };
 

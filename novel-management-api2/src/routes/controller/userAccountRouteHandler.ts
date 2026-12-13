@@ -1,14 +1,12 @@
 import { createRoute, OpenAPIHono } from "@hono/zod-openapi";
-import { HTTPException } from "hono/http-exception";
 
-import type { AppEnv } from "@/common/type";
-import { authMiddlewareHandler } from "@/services/authenticationService";
-import z from "zod";
 import {
   GoogleAuthCodeRequest,
   UserAccountInfoResponseSchema,
   UserAccountResponseSchema,
 } from "../schema/userAccountApiSchena";
+import type { AppEnv } from "@/common/type";
+import { authMiddlewareHandler } from "@/services/authenticationService";
 import {
   getUserAccountByUserAccountId,
   getUserAccountFromGoogleAuthCode,
@@ -72,7 +70,7 @@ const loginRoute = createRoute({
       description: "ログイン成功",
       content: {
         "application/json": {
-          schema: UserAccountInfoResponseSchema,
+          schema: UserAccountResponseSchema,
         },
       },
     },

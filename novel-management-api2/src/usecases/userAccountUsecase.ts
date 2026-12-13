@@ -3,7 +3,7 @@ import { v7 as uuidv7 } from "uuid";
 
 import type { Database } from "@/db/connection";
 import {
-  createUserAccount,
+  insertUserAccount,
   getUserAccountByGoogleId,
   getUserAccountById,
   updateUserAccountApiToken,
@@ -77,7 +77,7 @@ export const registerUserAccountFromGoogle = async (
     createdAt: new Date(),
     loginAt: new Date(),
   };
-  await createUserAccount(db, newUser);
+  await insertUserAccount(db, newUser);
 
   // jwtトークンとともにレスポンスを返す
   const token = await getUserAccountAuthToken(userAccountId);
@@ -96,10 +96,7 @@ export const getUserAccountByUserAccountId = async (
     });
   }
 
-  // jwtトークンとともにレスポンスを返す
-  const token = await getUserAccountAuthToken(userAccountId);
   return {
-    token: token,
     id: userAccountId,
     name: registeredUser.name,
     googleId: registeredUser.id,

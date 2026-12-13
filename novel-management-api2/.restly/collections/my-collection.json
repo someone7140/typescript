@@ -1,0 +1,50 @@
+{
+  "restly": 1,
+  "id": "b68ed0b7-1b4e-418a-b04e-6d0e5e84d620",
+  "name": "My Collection",
+  "variables": [],
+  "auth": {
+    "type": "none",
+    "bearer": "",
+    "username": "",
+    "password": "",
+    "apiKeyName": "",
+    "apiKeyValue": "",
+    "apiKeyIn": "header"
+  },
+  "children": [
+    {
+      "type": "request",
+      "id": "158915bb-7a91-4b3b-b866-11a3ac20bf58",
+      "name": "user create",
+      "method": "POST",
+      "url": "http://localhost:5173/user/create",
+      "params": [],
+      "headers": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"authCode\":\"code\"\n}",
+        "form": [],
+        "multipart": [
+          {
+            "key": "",
+            "value": "",
+            "kind": "file",
+            "enabled": true
+          }
+        ],
+        "file": ""
+      },
+      "auth": {
+        "type": "inherit",
+        "bearer": "",
+        "username": "",
+        "password": "",
+        "apiKeyName": "",
+        "apiKeyValue": "",
+        "apiKeyIn": "header"
+      },
+      "tests": []
+    }
+  ]
+}

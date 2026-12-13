@@ -1,4 +1,4 @@
-import { pgTable, timestamp, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
 // ユーザー
 export const userAccounts = pgTable("user_accounts", {
@@ -20,3 +20,18 @@ export const userAccounts = pgTable("user_accounts", {
 });
 
 export type UserAccount = typeof userAccounts.$inferSelect;
+
+// 小説
+export const novels = pgTable("novels", {
+  id: varchar("id", { length: 100 }).primaryKey(),
+  userAccountId: varchar("user_account_id", { length: 100 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("text"),
+  createdAt: timestamp("created_at", {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+});
+
+export type Novel = typeof novels.$inferSelect;
