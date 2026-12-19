@@ -3,9 +3,13 @@ import { and, eq } from "drizzle-orm";
 import type { Database } from "@/db/connection";
 import { novels, type Novel } from "@/db/schema";
 
-export const getNovelById = async (db: Database, id: string) => {
+export const getNovelById = async (
+  db: Database,
+  userId: string,
+  id: string,
+) => {
   return await db.query.novels.findFirst({
-    where: eq(novels.id, id),
+    where: and(eq(novels.id, id), eq(novels.userAccountId, userId)),
   });
 };
 

@@ -3,6 +3,7 @@ import { v7 as uuidv7 } from "uuid";
 import type { Database } from "@/db/connection";
 import {
   deleteNovel,
+  getNovelById,
   insertNovel,
   listNovelsByUserId,
   updateNovel,
@@ -33,6 +34,25 @@ export const getMyNovels = async (db: Database, userId: string) => {
     description: novel.description,
     createdAt: novel.createdAt,
   }));
+};
+
+// 小説の取得
+export const getMyNovelById = async (
+  db: Database,
+  userId: string,
+  id: string,
+) => {
+  const novel = await getNovelById(db, userId, id);
+  if (!novel) {
+    return null;
+  }
+
+  return {
+    id: novel.id,
+    title: novel.title,
+    description: novel.description,
+    createdAt: novel.createdAt,
+  };
 };
 
 // 小説の更新

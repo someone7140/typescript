@@ -4,7 +4,7 @@ import {
   GoogleAuthCodeRequest,
   UserAccountInfoResponseSchema,
   UserAccountResponseSchema,
-} from "../schema/userAccountApiSchena";
+} from "../schema/userAccountApiSchema";
 import type { AppEnv } from "@/common/type";
 import { authMiddlewareHandler } from "@/services/authenticationService";
 import {

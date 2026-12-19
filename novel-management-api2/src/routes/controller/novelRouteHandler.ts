@@ -3,14 +3,17 @@ import { createRoute, OpenAPIHono } from "@hono/zod-openapi";
 import {
   NovelCreateRequestSchema,
   NovelDeleteRequestSchema,
+  NovelGetRequestParamsSchema,
   NovelListResponseSchema,
+  NovelResponseSchema,
   NovelUpdateRequestSchema,
-} from "../schema/novelApiSchena";
+} from "../schema/novelApiSchema";
 import type { AppEnv } from "@/common/type";
 import { authMiddlewareHandler } from "@/services/authenticationService";
 import {
   createNovel,
   deleteMyNovel,
+  getMyNovelById,
   getMyNovels,
   updateMyNovel,
 } from "@/usecases/novelUsecase";
@@ -76,6 +79,42 @@ novelRoute.openapi(listNovelsRoute, async (c) => {
 
   const novels = await getMyNovels(db, userId);
   return c.json({ novels }, 200);
+});
+
+// 小説の取得
+const getNovelRoute = createRoute({
+  method: "get",
+  path: "/get/:id",
+  middleware: [authMiddlewareHandler()],
+  request: {
+    params: NovelGetRequestParamsSchema,
+  },
+  responses: {
+    200: {
+      description: "小説取得成功",
+      content: {
+        "application/json": {
+          schema: NovelResponseSchema,
+        },
+      },
+    },
+    404: {
+      description: "小説が見つかりません",
+    },
+  },
+});
+
+novelRoute.openapi(getNovelRoute, async (c) => {
+  const { id } = c.req.valid("param");
+  const db = c.get("dbConnection");
+  const userId = c.get("loginUserAccountId")!;
+
+  const novel = await getMyNovelById(db, userId, id);
+  if (!novel) {
+    return c.body(null, 404);
+  }
+
+  return c.json(novel, 200);
 });
 
 // 小説の更新
